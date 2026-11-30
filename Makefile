@@ -40,7 +40,10 @@ SRCS = $(SRC_DIR)/main.c \
 	   $(SRC_DIR)/sort_complex.c \
 	   $(SRC_DIR)/sort_utils.c \
 	   $(SRC_DIR)/normalize.c \
-	   $(SRC_DIR)/sort_medium.c 
+	   $(SRC_DIR)/sort_medium.c \
+	   $(SRC_DIR)/disorder.c \
+	   $(SRC_DIR)/sort_adaptive.c \
+ 	   $(SRC_DIR)/bench.c
 
 OBJS = $(SRCS:.c=.o)
 
