@@ -1,10 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: joacarva <joacarva@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 13:50:53 by joacarva          #+#    #+#             */
+/*   Updated: 2026/11/30 14:34:07 by joacarva         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
-static void put_count(unsigned long long n)
+static void	put_count(unsigned long long n)
 {
-        if (n >= 10)
-            put_count(n / 10);
-    ft_putchar_fd('0' + n % 10, 2);
+	if (n >= 10)
+		put_count(n / 10);
+	ft_putchar_fd('0' + n % 10, 2);
 }
 
 static void	print_disorder(double disorder)
@@ -21,19 +33,19 @@ static void	print_disorder(double disorder)
 	ft_putstr_fd("%\n", 2);
 }
 
-static char  *strategy_label(const t_ps *ps)
+static char	*strategy_label(const t_ps *ps)
 {
-    if (ps->strategy == SIMPLE)
-        return ("O(n²)");
-    if (ps->strategy == MEDIUM)
-        return ("target O(n√n))");
-    if (ps->strategy == COMPLEX)
-        return ("O(n log n)");
-    if (ps->disorder < 0.20)
-        return ("allback O(n log n)");
-    if (ps->disorder < 0.50)
-        return ("O(n√n))");
-    return ("O(n log n)");
+	if (ps->strategy == SIMPLE)
+		return ("O(n²)");
+	if (ps->strategy == MEDIUM)
+		return ("target O(n√n))");
+	if (ps->strategy == COMPLEX)
+		return ("O(n log n)");
+	if (ps->disorder < 0.20)
+		return ("allback O(n log n)");
+	if (ps->disorder < 0.50)
+		return ("O(n√n))");
+	return ("O(n log n)");
 }
 
 static void	print_counts(const t_ps *ps, int first, int last)

@@ -51,7 +51,7 @@ static void	run_sort(t_ps *ps)
 		sort_three(ps);
 	else if (ps->strategy == MEDIUM)
 		sort_medium(ps);
-    else if (ps->strategy == ADAPTIVE)
+	else if (ps->strategy == ADAPTIVE)
 		sort_adaptive(ps);
 	else if (ps->strategy == COMPLEX)
 		sort_complex(ps);
@@ -78,10 +78,10 @@ int	main(int argc, char **argv)
 		stack_free(&ps.b);
 		return (error());
 	}
-    ps.disorder = compute_disorder(&ps.a);
-    run_sort(&ps);
-    if (ps.bench)
-         print_bench(&ps);
+	ps.disorder = compute_disorder(&ps.a);
+	run_sort(&ps);
+	if (ps.bench)
+		print_bench(&ps);
 	stack_free(&ps.b);
 	stack_free(&ps.a);
 	return (0);

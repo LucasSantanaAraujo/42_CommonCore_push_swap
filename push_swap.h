@@ -47,17 +47,17 @@ typedef enum e_strat
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
-	ADAPTIVE	
+	ADAPTIVE
 }	t_strat;
 
 typedef struct s_ps
 {
-	t_stack	a;
-	t_stack	b;
+	t_stack				a;
+	t_stack				b;
 	unsigned long long	ops[COUNT];
-	t_strat	strategy;
-	int		bench;
-    double disorder;
+	t_strat				strategy;
+	int					bench;
+	double				disorder;
 }	t_ps;
 
 int		is_valid_number(const char *str);
@@ -95,7 +95,7 @@ void	sort_simple(t_ps *ps);
 void	sort_medium(t_ps *ps);
 void	sort_complex(t_ps *ps);
 void	sort_adaptive(t_ps *ps);
-double compute_disorder(t_stack *a);
-void print_bench(const t_ps *ps);
+double	compute_disorder(t_stack *a);
+void	print_bench(const t_ps *ps);
 
 #endif
