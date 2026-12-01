@@ -3,44 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Codex <codex@localhost>                    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 14:30:00 by Codex             #+#    #+#             */
-/*   Updated: 2026/11/29 14:30:00 by Codex            ###   ########.fr       */
+/*   Updated: 2026/12/01 16:40:27 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	sort_low_disorder(t_ps *ps)
-{
-	int	swaps_left;
-
-	swaps_left = ps->a.size;
-	while (swaps_left > 0 && !is_sorted(&ps->a))
-	{
-		if (ps->a.data[0] > ps->a.data[1])
-		{
-			sa(ps);
-			swaps_left--;
-			if (ps->b.size > 0)
-				pa(ps);
-		}
-		else
-			pb(ps);
-	}
-	while (ps->b.size > 0)
-		pa(ps);
-	if (!is_sorted(&ps->a))
-		sort_complex(ps);
-}
-
 void	sort_adaptive(t_ps *ps)
 {
-	if (ps->disorder < 0.20)
-		sort_low_disorder(ps);
-	else if (ps->disorder < 0.50)
+	if (ps->a.size <= 5 || ps->disorder < 0.20)
+		ps->strategy = SIMPLE;
+	else if (ps->disorder < 0.75)
+		ps->strategy = MEDIUM;
+	else
+		ps->strategy = COMPLEX;
+	if (ps->strategy == SIMPLE)
+		sort_simple(ps);
+	else if (ps->strategy == MEDIUM)
 		sort_medium(ps);
 	else
 		sort_complex(ps);
 }
+

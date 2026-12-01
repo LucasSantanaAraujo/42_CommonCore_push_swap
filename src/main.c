@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:03:26 by lucsanta          #+#    #+#             */
-/*   Updated: 2026/11/27 23:10:15 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/01 16:39:07 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,10 @@ static void	run_sort(t_ps *ps)
 		sort_three(ps);
 	else if (ps->strategy == MEDIUM)
 		sort_medium(ps);
-	else if (ps->strategy == ADAPTIVE)
-		sort_adaptive(ps);
 	else if (ps->strategy == COMPLEX)
 		sort_complex(ps);
+	else if (ps->strategy == ADAPTIVE)
+		sort_adaptive(ps);
 	else
 		sort_simple(ps);
 }

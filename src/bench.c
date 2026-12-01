@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joacarva <joacarva@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:50:53 by joacarva          #+#    #+#             */
-/*   Updated: 2026/11/30 14:34:07 by joacarva         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:37:17 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static void	put_count(unsigned long long n)
 {
@@ -36,16 +36,12 @@ static void	print_disorder(double disorder)
 static char	*strategy_label(const t_ps *ps)
 {
 	if (ps->strategy == SIMPLE)
-		return ("O(n²)");
+		return ("Simple / O(n^2)");
 	if (ps->strategy == MEDIUM)
-		return ("target O(n√n))");
+		return ("Medium / O(n sqrt(n))");
 	if (ps->strategy == COMPLEX)
-		return ("O(n log n)");
-	if (ps->disorder < 0.20)
-		return ("allback O(n log n)");
-	if (ps->disorder < 0.50)
-		return ("O(n√n))");
-	return ("O(n log n)");
+		return ("Complex / O(n log n)");
+	return ("Adaptive / trivial case");
 }
 
 static void	print_counts(const t_ps *ps, int first, int last)

@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joacarva <joacarva@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:50:53 by joacarva          #+#    #+#             */
-/*   Updated: 2026/11/30 14:34:07 by joacarva         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:37:11 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 double	compute_disorder(t_stack *a)
 {
-	long long	inversions;
-	int			i;
-	int			j;
+	int	inversions;
+	int	i;
+	int	j;
 
 	if (a->size < 2)
 		return (0.0);

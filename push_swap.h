@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:02:45 by lucsanta          #+#    #+#             */
-/*   Updated: 2026/11/27 23:09:25 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/01 16:44:19 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,12 +52,12 @@ typedef enum e_strat
 
 typedef struct s_ps
 {
-	t_stack				a;
-	t_stack				b;
-	unsigned long long	ops[COUNT];
-	t_strat				strategy;
-	int					bench;
-	double				disorder;
+	t_stack		a;
+	t_stack		b;
+	int			ops[COUNT];
+	t_strat		strategy;
+	int			bench;
+	double		disorder;
 }	t_ps;
 
 int		is_valid_number(const char *str);
